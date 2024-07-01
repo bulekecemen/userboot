@@ -14,7 +14,7 @@ OWNER_ID = int(os.getenv("OWNER_ID", "7267482328"))
 
 USER_ID = list(map(int,os.getenv("USER_ID", "7360121421",).split(),))
 
-LOGS_MAKER_UBOT = int(os.getenv("LOGS_MAKER_UBOT", "-1002191898621"))
+LOGS_MAKER_UBOT = int(os.getenv("LOGS_MAKER_UBOT", "-1001530477304"))
 
 BLACKLIST_CHAT = list(map(int, os.getenv("BLACKLIST_CHAT", "-1002191898621").split()))
 
