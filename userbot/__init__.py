@@ -44,7 +44,7 @@ asyncio.set_event_loop(event_loop)
 
 class Bot(Client):
     def __init__(self, **kwargs):
-        super().__init__(**kwargs, device_model="Ghostxmods UBot")
+        super().__init__(**kwargs, device_model="Akszyn UBot")
 
     def on_message(self, filters=None, group=-1):
         def decorator(func):
@@ -73,9 +73,9 @@ class Ubot(Client):
     _get_my_peer = {}
 
     def __init__(self, **kwargs):
-        super().__init__(**kwargs, device_model="Ghostxmods UBot")
+        super().__init__(**kwargs, device_model="Akszyn UBot")
         self.group_call = GroupCallFactory(self).get_group_call()
-        self.device_model = "Ghostxmods UBot"
+        self.device_model = "Akszyn UBot"
 
     def on_message(self, filters=None, group=-1):
         def decorator(func):
