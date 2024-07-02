@@ -18,7 +18,7 @@ async def help_cmd(client, message):
         module = get_arg(message)
         if module in HELP_COMMANDS:
             await message.reply(
-                HELP_COMMANDS[module].HELP + '\n<b><a href="tg://user?id=6934282635">© GhostX-Mods</a> </b>',
+                HELP_COMMANDS[module].HELP + '\n<b><a href="tg://user?id=6934282635">© Ownerakszyn</a> </b>',
                 quote=True,
                 disable_web_page_preview=True,
             )
@@ -30,7 +30,7 @@ async def help_cmd(client, message):
 
 async def menu_inline(client, inline_query):
     SH = await ubot.get_prefix(inline_query.from_user.id)
-    msg = f"<b>ᴏᴡɴᴇᴅ ʙʏ: ɢʜᴏꜱᴛxᴍᴏᴅꜱ </b>\n<b>ᴘʀᴇꜰɪxᴇꜱ: {' '.join(SH)}</b>\n<b>► ᴛᴏᴛᴀʟ ᴍᴏᴅᴜʟᴇs: {len(HELP_COMMANDS)}</b>"
+    msg = f"<b>ᴏᴡɴᴇᴅ ʙʏ: ᴏᴡɴᴇʀᴀᴋꜱᴢʏɴ </b>\n<b>ᴘʀᴇꜰɪxᴇꜱ: {' '.join(SH)}</b>\n<b>► ᴛᴏᴛᴀʟ ᴍᴏᴅᴜʟᴇs: {len(HELP_COMMANDS)}</b>"
     await client.answer_inline_query(
         inline_query.id,
         cache_time=60,
@@ -54,13 +54,13 @@ async def menu_callback(client, callback_query):
     next_match = re.match(r"help_next\((.+?)\)", callback_query.data)
     back_match = re.match(r"help_back", callback_query.data)
     SH = await ubot.get_prefix(callback_query.from_user.id)
-    top_text = f"<b>ᴏᴡɴᴇᴅ ʙʏ: ɢʜᴏꜱᴛxᴍᴏᴅꜱ </b>\n<b>ᴘʀᴇꜰɪxᴇꜱ: {' '.join(SH)}</b>\n<b>► ᴛᴏᴛᴀʟ ᴍᴏᴅᴜʟᴇs: {len(HELP_COMMANDS)}</b>"
+    top_text = f"<b>ᴏᴡɴᴇᴅ ʙʏ: ᴏᴡɴᴇʀᴀᴋꜱᴢʏɴ </b>\n<b>ᴘʀᴇꜰɪxᴇꜱ: {' '.join(SH)}</b>\n<b>► ᴛᴏᴛᴀʟ ᴍᴏᴅᴜʟᴇs: {len(HELP_COMMANDS)}</b>"
     if mod_match:
         module = (mod_match.group(1)).replace(" ", "_")
         text = HELP_COMMANDS[module].__HELP__.format(next((p) for p in SH))
         button = [[InlineKeyboardButton(" kembali ", callback_data="help_back")]]
         await callback_query.edit_message_text(
-            text=text + '\n<b><a href="tg://user?id=6934282635">© GhostXMods</a> </b>',
+            text=text + '\n<b><a href="tg://user?id=6934282635">© Ownerakszyn</a> </b>',
             reply_markup=InlineKeyboardMarkup(button),
             disable_web_page_preview=True,
         )
@@ -92,4 +92,4 @@ async def menu_callback(client, callback_query):
         )
 
 
-    
+
