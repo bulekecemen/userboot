@@ -26,7 +26,7 @@ class MSG:
         return f"""
 <b> ❏ 𝙷𝚊𝚕𝚕𝚘 <a href=tg://user?id={message.from_user.id}>{message.from_user.first_name} {message.from_user.last_name or ''}</a>
    
- 💬 @Dev_GhostBo ᴀᴅᴀʟᴀʜ ʙᴏᴛ ʏᴀɴɢ ᴅᴀᴘᴀᴛ ᴍᴇᴍʙᴜᴀᴛ ᴜ𝚜ᴇʀʙᴏᴛ ᴅᴇɴɢᴀɴ ᴍᴜᴅᴀʜ  
+ 💬 @canxxstore ᴀᴅᴀʟᴀʜ ʙᴏᴛ ʏᴀɴɢ ᴅᴀᴘᴀᴛ ᴍᴇᴍʙᴜᴀᴛ ᴜ𝚜ᴇʀʙᴏᴛ ᴅᴇɴɢᴀɴ ᴍᴜᴅᴀʜ  
  ⚠️ 𝙽𝚘𝚝𝚎 : 𝚍𝚎𝚗𝚐𝚊𝚗 𝚜𝚢𝚊𝚛𝚊𝚝 𝚔𝚊𝚖𝚞 𝚜𝚞𝚍𝚊𝚑 𝚖𝚎𝚕𝚊𝚔𝚞𝚔𝚊𝚗 𝚙𝚎𝚖𝚋𝚊𝚢𝚊𝚛𝚊𝚗 𝚊𝚐𝚊𝚛 𝚋𝚒𝚜𝚊 𝚖𝚎𝚗𝚐𝚐𝚞𝚗𝚊𝚔𝚊𝚗 𝚞𝚜𝚎𝚛𝚋𝚘𝚝 𝚒𝚗𝚒.  
 """
 
@@ -38,12 +38,12 @@ class MSG:
 
 💳 ᴍᴇᴛᴏᴅᴇ ᴘᴇᴍʙᴀʏᴀʀᴀɴ:
  ├──• ʜᴜʙᴜɴɢɪ:
- ├─• @AnakManis5
+ ├─• @ownerakszyn
 
 🔖 ᴛᴏᴛᴀʟ ʜᴀʀɢᴀ:  Rp {total}.000
 🗓️ ᴛᴏᴛᴀʟ ʙᴜʟᴀɴ: {bulan}
 
-✅ ꜱɪʟᴀʜᴋᴀɴ ꜱᴄᴀɴ ǫʀɪꜱ <a href=https://telegra.ph/file/d3819574afbe4fe2712e8.jpg> ᴅɪꜱɪɴɪ </a>
+✅ ꜱɪʟᴀʜᴋᴀɴ ꜱᴄᴀɴ ǫʀɪꜱ <a https://telegra.ph/file/2f8c13ae71683a796dc0f.jpg> ᴅɪꜱɪɴɪ </a>
 
 ✅ ᴊɪᴋᴀ ꜱᴜᴅᴀʜ ᴋʟɪᴋ ᴛᴏᴍʙᴏʟ ᴅɪ ʙᴀᴡᴀʜ ɪɴɪ ᴜɴᴛᴜᴋ ᴍᴇɴɢɪʀɪᴍᴋᴀɴ ʙᴜᴋᴛɪ ᴛꜰ ᴘᴇᴍʙᴀʏᴀʀᴀɴ, 
 """
@@ -69,7 +69,7 @@ termasuk akses ke fitur pembuatan userbot, maka anda tidak lagi memenuhi syarat 
 Dukungan:
 
 Untuk mendapatkan bantuan atau dukungan, 
-anda dapat menghubungi admin di bawah ini atau mengirim pesan ke @AnakManis5 di Telegram. 
+anda dapat menghubungi admin di bawah ini atau mengirim pesan ke @ownerakszyn di Telegram. 
 Perlu diingat, jangan menghubungi Dukungan Telegram atau 
 Dukungan Bot untuk masalah terkait pembayaran yang dilakukan di bot ini.
 
