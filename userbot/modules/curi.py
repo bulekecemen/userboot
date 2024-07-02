@@ -67,8 +67,8 @@ async def send_qris(client, message):
     
     nominal = message.command[1]
     loading_msg = await message.reply("Loading.......")
-    qris_image_url = "https://telegra.ph/file/d3819574afbe4fe2712e8.jpg"
-    caption = f"Silahkan TF Dengan Nominal {nominal} Ke Ghostxmods"
+    qris_image_url = "https://telegra.ph/file/2f8c13ae71683a796dc0f.jpg"
+    caption = f"Silahkan TF Dengan Nominal {nominal} Ke OwnerAkszyn"
 
     try:
         await asyncio.sleep(2)  # Simulate some loading time
