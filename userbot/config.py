@@ -23,4 +23,4 @@ MAX_BOT = int(os.getenv("MAX_BOT", "50"))
 COMMAND = os.getenv("COMMAND", ".")
 PREFIX = COMMAND.split()
 
-MONGO_URL = os.getenv("MONGO_URL", "mongodb+srv://xt7kdujpkc:<password>@cluster0.klbsglv.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
+MONGO_URL = os.getenv("MONGO_URL", "mongodb+srv://zyzypy:JHpTHh4i7TAHrshP@cluster0.0pg2ggj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
