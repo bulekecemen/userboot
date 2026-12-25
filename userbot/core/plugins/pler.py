@@ -10,7 +10,7 @@ from userbot import *
 
 async def ohaja(client, callback_query):
     user_id = callback_query.from_user.id
-    if not user_id not in ubot._get_my_id:
+    if user_id in ubot._get_my_id:
         buttons = [
             [
                 InlineKeyboardButton("kembali", callback_data=f"home {user_id}"),                

@@ -2429,10 +2429,11 @@ class Fonts:
 
 
 def gens_font(font, text):
+    get_font = text
     if font == "typewriter":
         get_font = Fonts.typewriter(text)
     if font == "outline":
-        get_font == Fonts.outline(text)
+        get_font = Fonts.outline(text)
     if font == "serief":
         get_font = Fonts.serief(text)
     if font == "bold_cool":
@@ -2458,7 +2459,7 @@ def gens_font(font, text):
     if font == "sim":
         get_font = Fonts.sim(text)
     if font == "circles":
-        get_font = Fomts.circles(text)
+        get_font = Fonts.circles(text)
     if font == "dark_circle":
         get_font = Fonts.dark_circle(text)
     if font == "gothic":
@@ -2466,7 +2467,7 @@ def gens_font(font, text):
     if font == "upside_down":
         get_font = Fonts.upside_down(text)
     if font == "bold_gothic":
-        get_font = Fonts.bold_gothic(test)
+        get_font = Fonts.bold_gothic(text)
     if font == "cloud":
         get_font = Fonts.cloud(text)
     if font == "happy":
@@ -2492,7 +2493,7 @@ def gens_font(font, text):
     if font == "ladybug":
         get_font = Fonts.ladybug(text)
     if font == "rays":
-        get_font == Fonts.rays(text)
+        get_font = Fonts.rays(text)
     if font == "birds":
         get_font = Fonts.birds(text)
     if font == "slash":

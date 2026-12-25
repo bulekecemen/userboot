@@ -5,8 +5,6 @@
 
 • sudo apt-get install mediainfo
 
-• pip3 install pytgcalls==3.0.0.dev22
-
 • git clone repo
 
 • cd username repo

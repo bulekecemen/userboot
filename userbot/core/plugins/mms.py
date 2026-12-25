@@ -1,5 +1,7 @@
 import random
 
+from userbot.core.function.emoji import emoji
+
 
 async def memes_cmd(client, message):
     if len(message.command) < 2:

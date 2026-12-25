@@ -6,4 +6,4 @@ RUN python3 -m pip install --upgrade pip
 COPY . /app/
 WORKDIR /app/
 RUN pip3 install -U -r requirements.txt
-CMD ["bash","python3 -m dante"]
+CMD ["python3", "-m", "userbot"]

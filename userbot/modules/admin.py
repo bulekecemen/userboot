@@ -136,13 +136,14 @@ async def mute(client, message):
         return await nay.edit("Tidak bisa mute admin.")
     # await nay.delete()
     mention = (await client.get_users(user_id)).mention
-    msg = f"""
+    msg = (
         f"**Muted User:** {mention}\n"
-        f"**Muted By:** {message.from_user.mention if message.from_user else 'anon'}"""
+        f"**Muted By:** {message.from_user.mention if message.from_user else 'anon'}"
+    )
     if message.command[0][0] == "d":
         await message.reply_to_message.delete()  
     if reason:
-        msg += f"**Reason:** {reason}"
+        msg += f"\n**Reason:** {reason}"
     try:
         await message.chat.restrict_member(user_id, permissions=ChatPermissions())
         await nay.edit(msg)
@@ -162,8 +163,7 @@ async def unmute(client: Client, message: Message):
         await message.chat.restrict_member(user_id, permissions=unmute_permissions)
         # await kl.delete()
         umention = (await client.get_users(user_id)).mention
-        await kl.edit(f"Unmuted! {umention}")        
-        await kl.edit(kl)
+        await kl.edit(f"Unmuted! {umention}")
         await kl.delete()
     except ChatAdminRequired:
         await kl.edit("**anda bukan admin di group ini !**")
@@ -245,7 +245,6 @@ async def promotte(client: Client, message: Message):
         # await biji.delete()
         umention = (await client.get_users(user_id)).mention
         await biji.edit(f"Promoted! {umention}")
-        await biji.edit(biji)
         await biji.delete()
     except ChatAdminRequired:
         await biji.edit("**anda bukan admin di group ini !**")
@@ -275,5 +274,4 @@ async def demote(client: Client, message: Message):
     await asyncio.sleep(1)
     umention = (await client.get_users(user_id)).mention
     await sempak.edit(f"Demoted! {umention}")
-    await sempak.edit(sempak)
     await sempak.delete()

@@ -52,7 +52,7 @@ async def _(client, message):
     jancok = await message.reply("prosesss bang...")
     send = get_message(message)
     if not send:
-        await m.reply_text(f"<emoji id=5911461474315802019>⭐</emoji> **mohon balas ke pesan** !", quote=True)
+        await message.reply_text(f"<emoji id=5911461474315802019>⭐</emoji> **mohon balas ke pesan** !", quote=True)
         return
     done = 0
     async for dialog in client.get_dialogs():

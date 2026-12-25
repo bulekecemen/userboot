@@ -1,0 +1,140 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-25T00:00:00+00:00",
+    "name": "Dante Userbot (Python 3.9)",
+    "author": "bulekecemen@example.com",
+    "description": "Egg untuk Dante Userbot Telegram.\n\nMemakai Python 3.9 (Debian) dan virtualenv di folder server.\nDependensi dipasang dari requirements.txt saat install.",
+    "features": null,
+    "docker_images": {
+        "Python 3.9": "ghcr.io/ptero-eggs/yolks:python_3.9"
+    },
+    "file_denylist": [],
+    "startup": "cd /home/container && /home/container/venv/bin/python3 -m userbot",
+    "config": {
+        "files": "{}",
+        "startup": "{\n    \"done\": \"Connected\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -e\n\nmkdir -p /mnt/server\ncd /mnt/server\n\necho \"Installing system packages...\"\napt-get update -y\nDEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates build-essential\n\nif [ -n \"${GIT_ADDRESS}\" ]; then\n    if [ -z \"$(ls -A /mnt/server)\" ]; then\n        echo \"Cloning repository...\"\n        if [ -n \"${BRANCH}\" ]; then\n            git clone --single-branch --branch \"${BRANCH}\" \"${GIT_ADDRESS}\" .\n        else\n            git clone \"${GIT_ADDRESS}\" .\n        fi\n    elif [ -d .git ]; then\n        echo \"Pulling latest files...\"\n        git pull || true\n    fi\nfi\n\nif [ ! -f /mnt/server/requirements.txt ]; then\n    echo \"requirements.txt not found.\"\n    echo \"Upload the userbot files to /home/container, or set GIT_ADDRESS in the startup variables.\"\n    exit 1\nfi\n\necho \"Creating Python 3.9 virtual environment...\"\nrm -rf /mnt/server/venv\npython3 -m venv /mnt/server/venv\n/mnt/server/venv/bin/pip install --upgrade pip setuptools wheel\n\necho \"Installing requirements...\"\n/mnt/server/venv/bin/pip install -r /mnt/server/requirements.txt\n\nchown -R 1000:1000 /mnt/server\n\necho \"Install complete.\"\nexit 0",
+            "container": "python:3.9-slim-bookworm",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "API ID",
+            "description": "API ID dari my.telegram.org",
+            "env_variable": "API_ID",
+            "default_value": "123456",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric"
+        },
+        {
+            "name": "API HASH",
+            "description": "API Hash dari my.telegram.org",
+            "env_variable": "API_HASH",
+            "default_value": "your_api_hash",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Bot Token",
+            "description": "Token bot dari @BotFather",
+            "env_variable": "BOT_TOKEN",
+            "default_value": "your_bot_token",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Owner ID",
+            "description": "User ID Telegram pemilik userbot",
+            "env_variable": "OWNER_ID",
+            "default_value": "123456789",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric"
+        },
+        {
+            "name": "User ID",
+            "description": "User ID yang boleh memakai userbot. Pisahkan dengan spasi jika lebih dari satu.",
+            "env_variable": "USER_ID",
+            "default_value": "123456789",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Logs Maker Ubot",
+            "description": "ID grup log untuk userbot (format -100...)",
+            "env_variable": "LOGS_MAKER_UBOT",
+            "default_value": "-1001234567890",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Blacklist Chat",
+            "description": "ID grup yang diblokir. Pisahkan dengan spasi jika lebih dari satu.",
+            "env_variable": "BLACKLIST_CHAT",
+            "default_value": "-1001234567890",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Max Bot",
+            "description": "Jumlah maksimal bot yang bisa diambil",
+            "env_variable": "MAX_BOT",
+            "default_value": "50",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric"
+        },
+        {
+            "name": "Command Prefix",
+            "description": "Awalan perintah userbot",
+            "env_variable": "COMMAND",
+            "default_value": ".",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Mongo URL",
+            "description": "URL koneksi MongoDB untuk database userbot",
+            "env_variable": "MONGO_URL",
+            "default_value": "mongodb+srv://user:password@cluster.mongodb.net/db",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string"
+        },
+        {
+            "name": "Git Repo Address",
+            "description": "Opsional. URL repo GitHub untuk clone otomatis. Kosongkan jika file diupload manual.",
+            "env_variable": "GIT_ADDRESS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string"
+        },
+        {
+            "name": "Git Branch",
+            "description": "Opsional. Branch yang di-clone. Kosongkan untuk branch default.",
+            "env_variable": "BRANCH",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string"
+        }
+    ]
+}

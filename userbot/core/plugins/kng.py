@@ -112,7 +112,7 @@ async def kang_cmd(client, message):
             if exist.set.count >= limit:
                 pack += 1
                 packname = f"stkr_{str(message.from_user.id)}_by_{bot.me.username}"
-                packnick = f"{Fonts.smallcapc(f'{custom_packnick} vol.{pack}')}"
+                packnick = f"{Fonts.smallcap(f'{custom_packnick} vol.{pack}')}"
                 if is_anim:
                     packname += f"_anim{pack}"
                     packnick += f" (animated){pack}"
@@ -120,7 +120,7 @@ async def kang_cmd(client, message):
                     packname += f"_video{pack}"
                     packnick += f" (video){pack}"
                 await msg_text.edit(
-                    fpantek("bintang") + "<code> membuat ꜱticker pack baru {pack} karena ꜱticker pack ꜱudah penuh</code>"
+                    pantek("bintang") + "<code> membuat ꜱticker pack baru {pack} karena ꜱticker pack ꜱudah penuh</code>"
                 )
                 continue
             break
@@ -139,7 +139,7 @@ async def kang_cmd(client, message):
             while limit in await get_response(message, client):
                 pack += 1
                 packname = f"stkr_{str(message.from_user.id)}_by_{bot.me.username}"
-                packnick = f"{Fonts.smallcapc(f'{ustom_packnick} vol.{pack}')}"
+                packnick = f"{Fonts.smallcap(f'{custom_packnick} vol.{pack}')}"
                 if is_anim:
                     packname += "_anim"
                     packnick += " (animated)"

@@ -7,6 +7,9 @@ from pyrogram.errors.exceptions import FloodWait
 from userbot import *
 from userbot.config import *
 
+broadcast_running = False
+
+
 def get_message(message):
     msg = (
         message.reply_to_message

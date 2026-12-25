@@ -55,6 +55,8 @@ async def get_group_call(
 @ubot.on_message(filters.command("naik", "") & filters.user(DANTE))
 @CB.UBOT("jvc", sudo=True)
 async def joinvc(client, message):
+    if not getattr(client, "group_call", None):
+        return await message.reply("ᴘʏᴛɢᴄᴀʟʟꜱ ᴛɪᴅᴀᴋ ᴛᴇʀꜱᴇᴅɪᴀ")
     chat_id = message.command[1] if len(message.command) > 1 else message.chat.id
     with suppress(ValueError):
         chat_id = int(chat_id)
@@ -76,6 +78,8 @@ async def joinvc(client, message):
 @ubot.on_message(filters.command("turun", "") & filters.user(DANTE))
 @CB.UBOT("lvc", sudo=True)
 async def leavevc(client, message):
+    if not getattr(client, "group_call", None):
+        return await message.reply("ᴘʏᴛɢᴄᴀʟʟꜱ ᴛɪᴅᴀᴋ ᴛᴇʀꜱᴇᴅɪᴀ")
     chat_id = message.command[1] if len(message.command) > 1 else message.chat.id
     with suppress(ValueError):
         chat_id = int(chat_id)

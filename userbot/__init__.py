@@ -1,16 +1,34 @@
-import uvloop
-uvloop.install()
 import logging
 import os
 import asyncio
 import re
+
+try:
+    import uvloop
+
+    uvloop.install()
+except Exception:
+    pass
+
+LOOP = asyncio.get_event_loop_policy()
+try:
+    event_loop = LOOP.get_event_loop()
+except RuntimeError:
+    event_loop = LOOP.new_event_loop()
+LOOP.set_event_loop(event_loop)
+asyncio.set_event_loop(event_loop)
 
 from pyrogram import Client, filters
 from pyrogram.enums import ParseMode 
 from pyrogram.handlers import CallbackQueryHandler, MessageHandler
 from pyrogram.types import Message
 from pyromod import listen
-from pytgcalls import GroupCallFactory
+
+try:
+    from pytgcalls import GroupCallFactory
+except Exception:
+    GroupCallFactory = None
+
 from aiohttp import ClientSession
 from userbot.config import *
 
@@ -35,11 +53,21 @@ connection_handler = ConnectionHandler()
 logger.addHandler(stream_handler)
 logger.addHandler(connection_handler)
 
-aiosession = ClientSession()
 
-LOOP = asyncio.get_event_loop_policy()
-event_loop = LOOP.get_event_loop()
-asyncio.set_event_loop(event_loop)
+class LazySession:
+    def __init__(self):
+        self._session = None
+
+    def _get_session(self):
+        if self._session is None or self._session.closed:
+            self._session = ClientSession()
+        return self._session
+
+    def __getattr__(self, name):
+        return getattr(self._get_session(), name)
+
+
+aiosession = LazySession()
 
 
 class Bot(Client):
@@ -74,7 +102,9 @@ class Ubot(Client):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs, device_model="Akszyn UBot")
-        self.group_call = GroupCallFactory(self).get_group_call()
+        self.group_call = (
+            GroupCallFactory(self).get_group_call() if GroupCallFactory else None
+        )
         self.device_model = "Akszyn UBot"
 
     def on_message(self, filters=None, group=-1):

@@ -162,11 +162,11 @@ class Button:
         ]
         return button
         
-def absen_hadir(get_id):
-        buttons =[
-            [InlineKeyboardButton("Hadir", callback_data="hadir")],
+    def absen_hadir(get_id):
+        buttons = [
+            [InlineKeyboardButton("Hadir", callback_data="absen_hadir")],
         ]
-        return button
+        return buttons
       
                 
        

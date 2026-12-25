@@ -15,10 +15,10 @@ async def help_cmd(client, message):
         except Exception as error:
             await message.reply(error)
     else:
-        module = get_arg(message)
+        module = get_arg(message).replace(" ", "_").lower()
         if module in HELP_COMMANDS:
             await message.reply(
-                HELP_COMMANDS[module].HELP + '\n<b><a href="tg://user?id=6934282635">© Ownerakszyn</a> </b>',
+                HELP_COMMANDS[module].__HELP__.format(next((p) for p in await ubot.get_prefix(message.from_user.id))) + '\n<b><a href="tg://user?id=6934282635">© Ownerakszyn</a> </b>',
                 quote=True,
                 disable_web_page_preview=True,
             )

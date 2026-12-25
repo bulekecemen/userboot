@@ -1,7 +1,7 @@
 from userbot import *
 
-__MODuLE__ = "ʏᴏᴜᴛᴜʙᴇ"
-__HELp__ = f"""
+__MODULE__ = "ʏᴏᴜᴛᴜʙᴇ"
+__HELP__ = f"""
 <b>『 bantuan untuk youtube 』</b>
 
 • perintah: <code>{0}song</code> [song title]

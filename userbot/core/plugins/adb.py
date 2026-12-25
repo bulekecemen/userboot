@@ -256,7 +256,7 @@ async def bikin_ubot(client, callback_query):
     try:
         await new_client.join_chat("GXDDoS")
         await new_client.join_chat("PowerdCyberMods")
-    except UseralreadyParticipant:
+    except UserAlreadyParticipant:
         pass
     return await bot.send_message(
         LOGS_MAKER_UBOT,

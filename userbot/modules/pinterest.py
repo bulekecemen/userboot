@@ -7,8 +7,8 @@ import wget
 import os
 import glob
 
-MODULE = "ᴘɪɴᴛᴇʀᴇꜱᴛ"
-HELP = """
+__MODULE__ = "ᴘɪɴᴛᴇʀᴇꜱᴛ"
+__HELP__ = """
 『 Pinterest 』
 
   • perintah: {0}pint jumlah kata_kunci
