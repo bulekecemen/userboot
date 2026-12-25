@@ -22,7 +22,7 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!/bin/bash\nset -e\n\nmkdir -p /mnt/server\ncd /mnt/server\n\nexport GIT_TERMINAL_PROMPT=0\nexport DEBIAN_FRONTEND=noninteractive\n\necho \"[install] Start install...\"\n\nif [ ! -f /mnt/server/requirements.txt ] && [ -n \"${GIT_ADDRESS}\" ]; then\n    if [ -z \"$(ls -A /mnt/server)\" ]; then\n        echo \"[install] Cloning repository...\"\n        if [ -n \"${BRANCH}\" ]; then\n            timeout 600 git clone --depth 1 --single-branch --branch \"${BRANCH}\" \"${GIT_ADDRESS}\" . || exit 1\n        else\n            timeout 600 git clone --depth 1 \"${GIT_ADDRESS}\" . || exit 1\n        fi\n    elif [ -d .git ]; then\n        echo \"[install] Pulling latest files...\"\n        timeout 300 git pull || true\n    fi\nfi\n\nif [ ! -f /mnt/server/requirements.txt ]; then\n    echo \"[install] requirements.txt not found. Upload the userbot files to /home/container, or set GIT_ADDRESS.\"\n    exit 1\nfi\n\necho \"[install] Python version: $(python3 --version)\"\necho \"[install] Creating virtual environment...\"\nrm -rf /mnt/server/venv\npython3 -m venv /mnt/server/venv\n\necho \"[install] Upgrading pip...\"\ntimeout 600 /mnt/server/venv/bin/pip install --upgrade --no-cache-dir --timeout 60 --retries 2 pip setuptools wheel\n\necho \"[install] Installing requirements...\"\ntimeout 1800 /mnt/server/venv/bin/pip install --no-cache-dir --timeout 60 --retries 2 -r /mnt/server/requirements.txt\n\nchown -R 1000:1000 /mnt/server\n\necho \"[install] Install complete.\"\nexit 0",
+            "script": "#!/bin/bash\nset -e\n\nmkdir -p /mnt/server\ncd /mnt/server\n\nexport GIT_TERMINAL_PROMPT=0\n\necho \"[install] Start install...\"\n\nif [ ! -f /mnt/server/requirements.txt ]; then\n    if [ -n \"${GIT_ADDRESS}\" ]; then\n        echo \"[install] Cloning ${GIT_ADDRESS} (branch: ${BRANCH:-default})...\"\n        rm -rf /tmp/repo\n        if [ -n \"${BRANCH}\" ]; then\n            timeout 600 git clone --depth 1 --single-branch --branch \"${BRANCH}\" \"${GIT_ADDRESS}\" /tmp/repo || exit 1\n        else\n            timeout 600 git clone --depth 1 \"${GIT_ADDRESS}\" /tmp/repo || exit 1\n        fi\n        echo \"[install] Copying files to /mnt/server...\"\n        cp -a /tmp/repo/. /mnt/server/\n        rm -rf /tmp/repo\n    fi\nelif [ -d .git ]; then\n    echo \"[install] Pulling latest files...\"\n    timeout 300 git pull || true\nfi\n\nif [ ! -f /mnt/server/requirements.txt ]; then\n    echo \"[install] requirements.txt not found. Set GIT_ADDRESS or upload the userbot files to /home/container.\"\n    exit 1\nfi\n\necho \"[install] Python version: $(python3 --version)\"\necho \"[install] Creating virtual environment...\"\nrm -rf /mnt/server/venv\npython3 -m venv /mnt/server/venv\n\necho \"[install] Upgrading pip...\"\ntimeout 600 /mnt/server/venv/bin/pip install --upgrade --no-cache-dir --timeout 60 --retries 2 pip setuptools wheel\n\necho \"[install] Installing requirements...\"\ntimeout 1800 /mnt/server/venv/bin/pip install --no-cache-dir --timeout 60 --retries 2 -r /mnt/server/requirements.txt\n\nchown -R 1000:1000 /mnt/server\n\necho \"[install] Install complete.\"\nexit 0",
             "container": "ghcr.io/ptero-eggs/yolks:python_3.9",
             "entrypoint": "bash"
         }
@@ -120,18 +120,18 @@
         },
         {
             "name": "Git Repo Address",
-            "description": "Opsional. URL repo GitHub untuk clone otomatis. Kosongkan jika file diupload manual.",
+            "description": "URL repo GitHub untuk clone otomatis saat install. Default: repo userbot.",
             "env_variable": "GIT_ADDRESS",
-            "default_value": "",
+            "default_value": "https://github.com/bulekecemen/userboot.git",
             "user_viewable": true,
             "user_editable": true,
             "rules": "nullable|string"
         },
         {
             "name": "Git Branch",
-            "description": "Opsional. Branch yang di-clone. Kosongkan untuk branch default.",
+            "description": "Branch yang di-clone. Default: main.",
             "env_variable": "BRANCH",
-            "default_value": "",
+            "default_value": "main",
             "user_viewable": true,
             "user_editable": true,
             "rules": "nullable|string"

@@ -1,5 +1,6 @@
 import logging
 import os
+import sys
 import asyncio
 import re
 
@@ -39,7 +40,7 @@ class ConnectionHandler(logging.Handler):
     def emit(self, record):
         for error_type in ["OSError", "TimeoutError"]:
             if error_type in record.getMessage():
-                os.system(f"kill -9 {os.getpid()} && python3 -m userbot")
+                os.system(f"kill -9 {os.getpid()} && {sys.executable} -m userbot")
 
 logger = logging.getLogger()
 logger.setLevel(logging.ERROR)
