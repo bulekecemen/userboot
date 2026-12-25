@@ -84,12 +84,12 @@
         },
         {
             "name": "Blacklist Chat",
-            "description": "ID grup yang diblokir. Pisahkan dengan spasi jika lebih dari satu.",
+            "description": "Opsional. ID grup yang diblokir. Pisahkan dengan spasi jika lebih dari satu. Boleh dikosongkan.",
             "env_variable": "BLACKLIST_CHAT",
-            "default_value": "-1001234567890",
+            "default_value": "",
             "user_viewable": true,
             "user_editable": true,
-            "rules": "required|string"
+            "rules": "nullable|string"
         },
         {
             "name": "Max Bot",
